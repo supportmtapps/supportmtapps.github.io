@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MT Mobile App</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f9fd;
+      --card: #ffffff;
+      --text: #191c1f;
+      --muted: #40484e;
+      --accent: #00506e;
+      --border: #dbe4eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101416;
+        --card: #1d2023;
+        --text: #e0e3e6;
+        --muted: #bfc8cf;
+        --accent: #87cff9;
+        --border: #323538;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 16px;
+    }
+    header {
+      margin-bottom: 32px;
+    }
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 8px;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .tricolor {
+      width: 64px;
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #c6293a 0 33.3%, #1b396f 33.3% 66.6%, #bfc8cf 66.6% 100%);
+      margin: 12px 0 0;
+    }
+    footer {
+      margin-top: 32px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>MT Mobile App</h1>
+      <p class="subtitle">Jednostavne i korisne Android aplikacije za svakodnevnu upotrebu.</p>
+      <div class="tricolor" aria-hidden="true"></div>
+    </header>
+
+    <section class="card">
+      <h2>Moj Auto Srbija</h2>
+      <p>
+        Offline Android aplikacija za vozače u Srbiji — praćenje registracije, prve pomoći, PP aparata,
+        zelenog kartona i TNG/Metan rokova, digitalna servisna knjižica, lokalni podsetnici i
+        kalkulator troškova registracije.
+      </p>
+      <a href="politika-privatnosti.html">Politika privatnosti</a>
+    </section>
+
+    <section class="card">
+      <h2>Kontakt i podrška / Support</h2>
+      <p>Za pitanja, predloge ili podršku u vezi sa aplikacijama pišite nam na:</p>
+      <a href="mailto:support.mtapps@gmail.com">support.mtapps@gmail.com</a>
+    </section>
+
+    <footer>
+      &copy; 2026 MT Mobile App · <a href="politika-privatnosti.html">Politika privatnosti</a>
+    </footer>
+  </main>
+</body>
+</html>
