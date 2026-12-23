@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Politika privatnosti — Mali detektiv</title>
+  <style>
+    :root {
+      --bg: #FFF9EE;
+      --card: #FFFFFF;
+      --parchment: #F7EFE0;
+      --border: #E6D9C3;
+      --outline: #CBBBA0;
+      --ink: #1D3557;
+      --muted: #4A5B73;
+      --terracotta: #B54A2A;
+      --amber: #E9A825;
+      --amber-bg: #FDF0CC;
+      --sage: #3A7D5C;
+      --sage-bg: #DDF0E5;
+      --teal: #2B7A8C;
+      --teal-bg: #D9EEF2;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background-color: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(29, 53, 87, 0.05);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background-color: var(--teal-bg);
+      color: var(--teal);
+      border: 1px solid rgba(43, 122, 140, 0.25);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 4vw, 2.2rem);
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .meta-row strong {
+      color: var(--ink);
+    }
+
+    .summary-card {
+      background-color: var(--sage-bg);
+      border: 2px solid rgba(58, 125, 92, 0.35);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+      color: var(--sage);
+    }
+
+    .summary-card p {
+      margin: 0 0 12px;
+    }
+
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pill-grid li {
+      background-color: var(--card);
+      color: var(--ink);
+      border: 1px solid rgba(58, 125, 92, 0.35);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .section-card {
+      background-color: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(29, 53, 87, 0.04);
+    }
+
+    .section-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      line-height: 1.3;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-color: var(--amber-bg);
+      color: var(--ink);
+      border: 1.5px solid var(--amber);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul,
+    ol {
+      margin: 0 0 12px;
+      padding-left: 22px;
+    }
+
+    ul:last-child,
+    ol:last-child {
+      margin-bottom: 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .callout {
+      background-color: var(--parchment);
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    .callout-note {
+      background-color: var(--parchment);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    a {
+      color: var(--teal);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: var(--ink);
+    }
+
+    code {
+      background-color: var(--parchment);
+      color: var(--ink);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      word-break: break-word;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .mini-box {
+      background-color: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .mini-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    .mini-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 14px 12px 36px;
+      }
+
+      .header-card,
+      .summary-card,
+      .section-card {
+        padding: 18px 16px;
+        border-radius: 16px;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header-card">
+      <span class="eyebrow">Google Play Families &bull; Za roditelje</span>
+      <h1>Politika privatnosti &mdash; Mali detektiv</h1>
+      <p class="subtitle">
+        Aplikacija <strong>Mali detektiv: Nađa i Luka</strong> osmišljena je za decu uzrasta 6&ndash;10 godina i radi 100% bez interneta za samu igru.
+      </p>
+      <div class="meta-row">
+        <span><strong>Paket aplikacije:</strong> <code>rs.malidetektiv.app</code></span>
+        <span><strong>Poslednje ažuriranje:</strong> 23. decembar 2026.</span>
+      </div>
+    </header>
+
+    <section class="summary-card" aria-labelledby="summary-title">
+      <h2 id="summary-title">Ukratko za roditelje</h2>
+      <p>
+        <strong>Mali detektiv</strong> ne prikazuje reklame, ne koristi SDK-ove za praćenje ili profilisanje korisnika i ne zahteva kreiranje korisničkog naloga. Svi dečji profili, napredak u rešavanju slučajeva, podešavanja pisma (ćirilica/latinica) i slogova, sakupljene nalepnice, dnevni nizovi i ukrasi na detektivskom stolu čuvaju se <strong>isključivo lokalno na vašem uređaju</strong> (u lokalnom skladištu aplikacije &mdash; Android Jetpack DataStore).
+      </p>
+      <ul class="pill-grid">
+        <li>Bez reklama</li>
+        <li>Bez praćenja i analitike</li>
+        <li>Bez naloga i lozinki</li>
+        <li>Lokalno čuvanje na uređaju</li>
+        <li>Provera za roditelje (Parent Gate)</li>
+      </ul>
+    </section>
+
+    <section class="section-card" aria-labelledby="sec-1">
+      <h2 id="sec-1"><span class="section-num">1</span> Izdavač i kontakt podaci</h2>
+      <p>
+        Ova politika privatnosti objašnjava kako Android aplikacija <strong>Mali detektiv</strong> (<code>rs.malidetektiv.app</code>) postupa sa podacima.
+      </p>
+      <div class="callout">
+        <p><strong>Izdavač:</strong> MT Mobile App</p>
+        <p><strong>E-pošta za podršku i pitanja o privatnosti:</strong> <a href="mailto:support.mtapps@gmail.com">support.mtapps@gmail.com</a></p>
+      </div>
+      <p>
+        Ako ste roditelj ili staratelj i imate pitanja o privatnosti dece, ovoj politici ili želite brisanje prepiske poslate putem e-pošte, možete nam se obratiti na navedenu adresu.
+      </p>
+    </section>
+
+    <section class="section-card" aria-labelledby="sec-2">
+      <h2 id="sec-2"><span class="section-num">2</span> Podaci koje aplikacija obrađuje</h2>
+      <p>
+        Aplikacija je napravljena po principu lokalnog rada bez udaljenog servera. Svi podaci neophodni za igru ostaju na uređaju korisnika i ne šalju se izdavaču.
+      </p>
+      <div class="two-col">
+        <div class="mini-box">
+          <h3>Čuva se lokalno na uređaju (DataStore)</h3>
+          <ul>
+            <li>Lokalni dečji profili (izabrani nadimak/ime i avatar)</li>
+            <li>Podešavanja pisma (ćirilica/latinica), slogova i zvuka</li>
+            <li>Napredak po slučajevima i rešeni dosijei za oba pisma</li>
+            <li>Lokalna statistika čitanja i parovi slova za vežbanje</li>
+            <li>Nalepnice, dnevni niz treninga i ukrasi za detektivski sto</li>
+            <li>Lokalni keš potvrđenih kupljenih paketa radi rada bez interneta</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h3>Aplikacija NE prikuplja i NE traži</h3>
+          <ul>
+            <li>E-poštu deteta, lozinke ili korisničke naloge</li>
+            <li>Imenik i kontakte</li>
+            <li>Preciznu ili približnu lokaciju (GPS)</li>
+            <li>Fotografije, kameru ili mikrofon</li>
+            <li>Identifikator za oglašavanje (<code>AD_ID</code>)</li>
+            <li>Podatke preko SDK-ova za reklame ili analitiku</li>
+          </ul>
+        </div>
+      </div>
+      <p class="callout-note">
+        U Android manifestu aplikacije dozvola <code>com.google.android.gms.permission.AD_ID</code> je izričito uklonjena, a aplikacija ne traži dozvole za lokaciju, kontakte, kameru, mikrofon ni pristup fajlovima uređaja.
+      </p>
+    </section>
+
+    <section class="section-card" aria-labelledby="sec-3">
+      <h2 id="sec-3"><span class="section-num">3</span> Kupovine u aplikaciji</h2>
+      <p>
+        Osnovni dosije i dnevni trening su besplatni. Ako su u aplikaciji ponuđeni opcioni dodatni paketi dosijea ili sezona, jednokratne kupovine se obrađuju isključivo putem zvaničnog servisa <strong>Google Play Billing</strong>.
+      </p>
+      <ul>
+        <li>Svaki pristup prodavnici paketa i dugmetu za kupovinu zaštićen je <strong>Proverom za roditelje (Parent Gate)</strong> &mdash; matematičkim zadatkom ispisanim rečima.</li>
+        <li>Podatke o plaćanju (kartice, računi, potvrde transakcije) obrađuje isključivo Google Play u skladu sa politikom privatnosti kompanije Google. Izdavač aplikacije ne prima i ne čuva vaše finansijske podatke.</li>
+        <li>Aplikacija na uređaju čuva samo lokalnu potvrdu otključanih paketa kako bi kupljeni dosijei radili potpuno bez interneta. Kada je kupljen bilo koji plaćeni paket, broj lokalnih dečjih profila se automatski proširuje sa 2 na do 4 profila kao porodični bonus.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" aria-labelledby="sec-4">
+      <h2 id="sec-4"><span class="section-num">4</span> Spoljašnji linkovi</h2>
+      <p>
+        Spoljašnji linkovi u aplikaciji ograničeni su na minimum i nalaze se <strong>isključivo u delu „Kutak za roditelje”</strong>, iza Provere za roditelje (Parent Gate):
+      </p>
+      <ul>
+        <li>link ka ovoj politici privatnosti (<code>https://supportmtapps.github.io/mali-detektiv-privatnost.html</code>)</li>
+        <li>link za slanje e-pošte podršci (<a href="mailto:support.mtapps@gmail.com">support.mtapps@gmail.com</a>)</li>
+      </ul>
+      <p>
+        U delovima aplikacije namenjenim deci nema linkova ka društvenim mrežama, eksternim veb-sajtovima ni reklamnim stranicama.
+      </p>
+    </section>
+
+    <section class="section-card" aria-labelledby="sec-5">
+      <h2 id="sec-5"><span class="section-num">5</span> Čuvanje i brisanje podataka</h2>
+      <p>
+        Pošto se svi podaci igre čuvaju lokalno na vašem uređaju, imate potpunu kontrolu nad njihovim čuvanjem i brisanjem u bilo kom trenutku:
+      </p>
+      <ol>
+        <li><strong>Brisanje pojedinačnog profila u aplikaciji:</strong> na ekranu za izbor profila možete ukloniti dečji profil zajedno sa njegovim napretkom, nalepnicama i statistikom.</li>
+        <li><strong>Brisanje svih podataka aplikacije:</strong> u Android podešavanjima otvorite <em>Podešavanja &rarr; Aplikacije &rarr; Mali detektiv &rarr; Memorija &rarr; Obriši podatke</em>.</li>
+        <li><strong>Deinstalacija aplikacije:</strong> uklanjanjem aplikacije sa uređaja briše se celokupno lokalno skladište aplikacije.</li>
+      </ol>
+      <p>
+        Napomena: u zavisnosti od podešavanja vašeg Android uređaja, standardna sistemska rezervna kopija (Android Auto Backup) može privremeno čuvati lokalne podatke aplikacije na vašem Google nalogu, pod vašom kontrolom. Ako ste kupili pakete preko Google Play-a, pravo na njih ostaje vezano za vaš Google nalog i može se vratiti opcijom <em>„Vrati kupovine”</em> u Kutku za roditelje.
+      </p>
+    </section>
+
+    <section class="section-card" aria-labelledby="sec-6">
+      <h2 id="sec-6"><span class="section-num">6</span> Privatnost dece (Google Play Families)</h2>
+      <p>
+        Aplikacija <strong>Mali detektiv</strong> je prilagođena zahtevima programa <strong>Google Play Families</strong> za sadržaj namenjen deci uzrasta 6&ndash;10 godina. Ne vršimo svesno prikupljanje ličnih podataka dece, ne delimo podatke sa oglašivačima i ne koristimo alate za bihevioralno praćenje.
+      </p>
+      <p>
+        Ako nam roditelj ili staratelj direktno pošalje poruku e-poštom radi tehničke podrške, sadržaj poruke i adresa e-pošte koriste se isključivo za odgovor na taj upit. Takva prepiska se briše nakon rešavanja pitanja ili odmah po vašem zahtevu poslatom na <a href="mailto:support.mtapps@gmail.com">support.mtapps@gmail.com</a>.
+      </p>
+    </section>
+
+    <section class="section-card" aria-labelledby="sec-7">
+      <h2 id="sec-7"><span class="section-num">7</span> Izmene politike privatnosti</h2>
+      <p>
+        U slučaju promena u funkcionalnostima aplikacije ili zakonskim obavezama, ova politika privatnosti biće ažurirana i objavljena na istoj adresi:
+      </p>
+      <p><code>https://supportmtapps.github.io/mali-detektiv-privatnost.html</code></p>
+      <p>
+        Datum poslednje izmene uvek je jasno istaknut na vrhu stranice (trenutno: <strong>23. decembar 2026.</strong>). Preporučujemo roditeljima da povremeno provere ovu stranicu nakon većih ažuriranja aplikacije.
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 MT Mobile App &bull; Mali detektiv: Nađa i Luka (<code>rs.malidetektiv.app</code>) &bull; Politika privatnosti
+    </footer>
+  </main>
+</body>
+</html>
